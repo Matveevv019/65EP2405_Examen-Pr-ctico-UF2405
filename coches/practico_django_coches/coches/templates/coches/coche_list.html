@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Lista de Coches{% endblock %}
+
+{% block content %}
+    <h2>Lista de Vehículos Disponibles</h2>
+    <ul>
+        {% for coche in object_list %}
+            <li>
+                {{ coche.marca }} {{ coche.modelo }} ({{ coche.year }}) - {{ coche.precio }}€ 
+                <a href="{% url 'coches:coche_detail' coche.pk %}">Ver Detalle</a>
+            </li>
+        {% empty %}
+            <li>No hay coches registrados.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

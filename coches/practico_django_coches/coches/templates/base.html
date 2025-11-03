@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Coches de Segunda Mano{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <h1>{% block header %}Gestión de Coches{% endblock %}</h1>
+        <nav>
+            <a href="{% url 'coches:coche_list' %}">Lista (CBV)</a> |
+            <a href="{% url 'coches:coche_list_fbv' %}">Lista (FBV con Filtros)</a> |
+            {% if user.is_authenticated %}
+                <a href="{% url 'coches:coche_create' %}">Crear Coche</a> |
+                <a href="{% url 'logout' %}">Salir ({{ user.username }})</a>
+            {% else %}
+                <a href="{% url 'login' %}">Entrar</a>
+            {% endif %}
+        </nav>
+    </header>
+    
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <main>
+        {% block content %}
+            {% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Examen Práctico UF2405</p>
+    </footer>
+</body>
+</html>

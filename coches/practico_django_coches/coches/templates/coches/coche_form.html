@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Crear/Editar Coche{% endblock %}
+
+{% block content %}
+    <h2>{% if form.instance.pk %}Editar{% else %}Crear{% endif %} Coche</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Guardar</button>
+    </form>
+{% endblock %}

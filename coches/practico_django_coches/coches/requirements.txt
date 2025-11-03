@@ -1,0 +1,4 @@
+# requirements.txt
+Django==4.2
+djangorestframework==3.14
+django-filter==23.2
